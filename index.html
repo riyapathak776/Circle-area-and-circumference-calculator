@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circle Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: #f3f7ff;
+    }
+    .container {
+      width: 350px;
+      margin: auto;
+      background: pink;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      background: skyblue;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color:brown;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Circle Area & Circumference Calculator</h2>
+    <input type="number" id="radius" placeholder="Enter radius" />
+    <br>
+    <button onclick="calculate()">Calculate</button>
+    <div class="result" id="areaResult"></div>
+    <div class="result" id="circumferenceResult"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let radius = document.getElementById("radius").value;
+      radius = parseFloat(radius);
+
+      if (isNaN(radius) || radius <= 0) {
+        alert("Please enter a valid positive number for radius.");
+        return;
+      }
+
+      let area = Math.PI * radius * radius;
+      let circumference = 2 * Math.PI * radius;
+
+      document.getElementById("areaResult").innerHTML = 
+        "Area of Circle: " + area.toFixed(2);
+
+      document.getElementById("circumferenceResult").innerHTML = 
+        "Circumference of Circle: " + circumference.toFixed(2);
+    }
+  </script>
+</body>
+</html>
